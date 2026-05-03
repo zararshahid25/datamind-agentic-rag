@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataMind Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --bg:        #F8F9FC;
+  --white:     #FFFFFF;
+  --border:    #E4E7EF;
+  --border2:   #CBD2E0;
+  --text:      #111827;
+  --mid:       #4B5563;
+  --muted:     #9CA3AF;
+  --dim:       #D1D5DB;
+
+  --accent:     #2563EB;
+  --accent-lt:  #DBEAFE;
+  --accent-dk:  #1D4ED8;
+  --accent-txt: #1E40AF;
+
+  --success:  #059669;
+  --warning:  #D97706;
+  --danger:   #DC2626;
+
+  --re-main: #2563EB; --re-lt: #DBEAFE; --re-txt: #1E40AF;
+  --ec-main: #059669; --ec-lt: #D1FAE5; --ec-txt: #065F46;
+  --ax-main: #7C3AED; --ax-lt: #EDE9FE; --ax-txt: #5B21B6;
+
+  --radius:    8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --shadow:    0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.06);
+  --shadow-xl: 0 24px 48px rgba(0,0,0,0.16);
+}
+
+/* ═══════════════════════════════════════════
+   RESET + BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+button { font-family: inherit; cursor: pointer; }
+input, textarea { font-family: inherit; }
+a { text-decoration: none; }
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════ */
+.app-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════
+   TOP NAVIGATION
+═══════════════════════════════════════════ */
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 56px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 20px;
+  border-right: 1px solid var(--border);
+  margin-right: 16px;
+  text-decoration: none;
+}
+.nav-logo-mark {
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 14px; font-weight: 700;
+  transition: background 0.3s;
+}
+.nav-logo-text {
+  font-size: 15px; font-weight: 700;
+  color: var(--text); letter-spacing: -0.3px;
+}
+.nav-logo-text span { color: var(--accent); transition: color 0.3s; }
+
+/* Dataset tabs */
+.ds-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+}
+.ds-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.ds-tab:hover { color: var(--mid); background: var(--bg); }
+.ds-tab.active {
+  color: var(--accent);
+  background: var(--accent-lt);
+  border-color: transparent;
+  font-weight: 600;
+}
+.ds-tab .ds-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--dim);
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+.ds-tab.online .ds-dot { background: var(--success); }
+.ds-tab.offline .ds-dot { background: var(--danger); }
+
+/* Nav right */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding-left: 16px;
+}
+.nav-icon-btn {
+  width: 34px; height: 34px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--mid);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.nav-icon-btn:hover { background: var(--bg); color: var(--text); }
+.nav-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--white);
+  font-size: 11px; font-weight: 500;
+  color: var(--muted);
+}
+.status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--dim);
+  transition: all 0.3s;
+}
+.status-dot.on  { background: var(--success); box-shadow: 0 0 0 2px rgba(5,150,105,0.2); }
+.status-dot.off { background: var(--danger); }
+
+/* ═══════════════════════════════════════════
+   LEFT SIDEBAR — Quick Queries
+═══════════════════════════════════════════ */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16px 0 0;
+}
+.sidebar-section { padding: 0 10px; margin-bottom: 6px; }
+.sidebar-label {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--muted); padding: 0 6px; margin-bottom: 6px;
+}
+.sidebar-list { flex: 1; overflow-y: auto; padding: 0 10px 16px; }
+
+/* FIX: data-query + event delegation — no onclick with string interpolation */
+.qs-btn {
+  width: 100%;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--mid);
+  font-size: 12px; font-weight: 400;
+  padding: 8px 10px;
+  text-align: left;
+  border-radius: var(--radius);
+  margin-bottom: 2px;
+  transition: all 0.12s;
+  display: flex; align-items: flex-start;
+  gap: 8px; line-height: 1.45;
+  cursor: pointer;
+}
+.qs-btn:hover { background: var(--bg); border-color: var(--border); color: var(--text); }
+.qs-icon { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+.qs-meta { flex: 1; }
+.qs-tag {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.8px;
+  text-transform: uppercase; color: var(--accent);
+  display: block; margin-bottom: 1px; transition: color 0.3s;
+}
+.qs-text { font-size: 12px; }
+
+.sidebar-divider { height: 1px; background: var(--border); margin: 10px 10px; }
+
+/* Recent queries section */
+.recent-list { padding: 0 10px; flex-shrink: 0; max-height: 140px; overflow-y: auto; }
+.recent-btn {
+  width: 100%; background: none; border: none;
+  color: var(--muted); font-size: 11px;
+  padding: 5px 10px; text-align: left; border-radius: var(--radius);
+  cursor: pointer; transition: all 0.1s;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;
+}
+.recent-btn:hover { color: var(--text); background: var(--bg); }
+
+/* ═══════════════════════════════════════════
+   MAIN CONTENT
+═══════════════════════════════════════════ */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Tab bar inside main */
+.content-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  flex-shrink: 0;
+}
+.content-tab {
+  padding: 14px 16px 12px;
+  border: none; background: none;
+  font-size: 13px; font-weight: 500;
+  color: var(--muted); cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s; margin-bottom: -1px;
+}
+.content-tab:hover { color: var(--mid); }
+.content-tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+/* Panels */
+.panel { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+.panel.active { display: flex; }
+
+/* ═══════════════════════════════════════════
+   CHAT PANEL
+═══════════════════════════════════════════ */
+.chat-body { flex: 1; overflow-y: auto; padding: 24px 28px; scroll-behavior: smooth; }
+.chat-body::-webkit-scrollbar { width: 4px; }
+.chat-body::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 2px; }
+
+/* Welcome screen */
+.welcome {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 100%; text-align: center; padding: 48px 32px;
+}
+.welcome-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--white);
+  font-size: 11px; font-weight: 500; color: var(--muted);
+  margin-bottom: 20px;
+}
+.welcome-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.welcome-title {
+  font-size: 36px; font-weight: 700; letter-spacing: -0.8px;
+  line-height: 1.1; color: var(--text); margin-bottom: 10px;
+}
+.welcome-title em { font-style: normal; color: var(--accent); transition: color 0.3s; }
+.welcome-sub { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 360px; margin-bottom: 36px; }
+.welcome-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 460px; width: 100%; }
+.wcard {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 14px 16px;
+  text-align: left; cursor: pointer; transition: all 0.18s;
+  box-shadow: var(--shadow);
+}
+.wcard:hover { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.wcard-icon { font-size: 18px; margin-bottom: 8px; display: block; }
+.wcard-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; transition: color 0.3s; }
+.wcard-text { font-size: 12px; color: var(--mid); line-height: 1.5; }
+
+/* Messages */
+.msg { margin-bottom: 22px; animation: fadeUp 0.2s ease-out; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+.msg-header { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+.msg-avatar {
+  width: 26px; height: 26px; border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; flex-shrink: 0; font-weight: 700;
+}
+.msg.user .msg-avatar { background: var(--text); color: white; font-size: 10px; }
+.msg.ai   .msg-avatar { background: var(--accent-lt); color: var(--accent); font-size: 14px; border: 1px solid var(--border); transition: all 0.3s; }
+.msg-name { font-size: 12px; font-weight: 600; color: var(--mid); }
+.msg-time { font-size: 10px; color: var(--dim); margin-left: auto; }
+
+.msg-body {
+  margin-left: 35px;
+  padding: 12px 16px;
+  font-size: 13.5px; line-height: 1.75;
+}
+.msg.user .msg-body {
+  background: var(--text); color: white;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) var(--radius-lg);
+  max-width: 74%; display: inline-block;
+}
+.msg.ai .msg-body {
+  background: var(--white); color: var(--text);
+  border: 1px solid var(--border); border-radius: 0 var(--radius-lg) var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+/* Reasoning toggle */
+.reason-row { margin-left: 35px; margin-top: 6px; display: flex; align-items: center; gap: 8px; }
+.reason-btn {
+  background: none; border: none;
+  font-size: 11px; color: var(--muted); cursor: pointer;
+  display: flex; align-items: center; gap: 4px; transition: color 0.12s;
+}
+.reason-btn:hover { color: var(--accent); }
+.reason-box {
+  margin-left: 35px; margin-top: 5px;
+  padding: 10px 14px; background: var(--bg);
+  border-left: 2px solid var(--accent-lt);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 11px; color: var(--muted); line-height: 1.7;
+  display: none; transition: border-color 0.3s;
+}
+
+/* Result cards grid */
+.results-grid {
+  margin-left: 35px; margin-top: 12px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; max-width: 600px;
+}
+.rcard {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow); transition: all 0.18s;
+}
+.rcard:hover { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.rcard-top { padding: 12px 14px 8px; }
+.rcard-primary {
+  font-size: 18px; font-weight: 700;
+  color: var(--text); margin-bottom: 5px;
+  letter-spacing: -0.3px; line-height: 1.25;
+  word-break: break-word;
+}
+.rcard-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 5px; }
+.rcard-tag {
+  font-size: 10px; font-weight: 500;
+  padding: 2px 7px; border-radius: 4px;
+  background: var(--bg); border: 1px solid var(--border); color: var(--mid);
+}
+.rcard-loc { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+.rcard-score {
+  display: inline-flex; align-items: center; gap: 3px;
+  background: var(--accent-lt); color: var(--accent-txt);
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
+  transition: all 0.3s;
+}
+.rcard-actions {
+  display: flex;
+  border-top: 1px solid var(--border); margin-top: 8px;
+}
+.rcard-btn {
+  flex: 1; background: none; border: none;
+  border-right: 1px solid var(--border);
+  color: var(--muted); font-size: 10px; font-weight: 600;
+  padding: 8px 4px; cursor: pointer;
+  transition: all 0.12s; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+}
+.rcard-btn:last-child { border-right: none; }
+.rcard-btn .bi { font-size: 12px; }
+.rcard-btn:hover { background: var(--accent-lt); color: var(--accent-txt); }
+.rcard-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.rcard-btn.loading .bi::after { content: '...'; }
+
+/* Typing indicator */
+.typing-wrap { margin-left: 35px; }
+.typing {
+  display: inline-flex; gap: 4px; align-items: center;
+  padding: 12px 16px; background: var(--white);
+  border: 1px solid var(--border); border-radius: 0 var(--radius-lg) var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.typing span {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent); animation: typeBounce 1.2s infinite;
+  transition: background 0.3s;
+}
+.typing span:nth-child(2) { animation-delay: .15s; }
+.typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes typeBounce { 0%,80%,100%{transform:scale(.6);opacity:.3} 40%{transform:scale(1);opacity:1} }
+
+/* Chat input */
+.chat-input-area {
+  padding: 14px 28px 18px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.input-box {
+  display: flex; gap: 8px; align-items: flex-end;
+  background: var(--bg); border: 1.5px solid var(--border2);
+  border-radius: 12px; padding: 10px 10px 10px 16px;
+  transition: all 0.2s;
+}
+.input-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+  background: var(--white);
+}
+#queryInput {
+  flex: 1; background: none; border: none;
+  color: var(--text); font-size: 13.5px;
+  outline: none; resize: none;
+  line-height: 1.5; min-height: 22px; max-height: 90px;
+}
+#queryInput::placeholder { color: var(--muted); }
+.send-btn {
+  background: var(--accent); color: white; border: none;
+  border-radius: 8px; width: 36px; height: 36px;
+  cursor: pointer; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all 0.15s;
+}
+.send-btn:hover { background: var(--accent-dk); transform: scale(1.04); }
+.send-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+.input-hints { margin-top: 6px; font-size: 11px; color: var(--muted); display: flex; gap: 14px; }
+kbd { background: var(--bg); border: 1px solid var(--border); padding: 1px 5px; border-radius: 3px; font-size: 10px; }
+
+/* ═══════════════════════════════════════════
+   SEARCH PANEL
+═══════════════════════════════════════════ */
+.search-body { flex: 1; overflow-y: auto; padding: 24px 28px; }
+.panel-heading { font-size: 20px; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 4px; }
+.panel-sub { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+.search-row { display: flex; gap: 8px; margin-bottom: 20px; }
+#searchInput {
+  flex: 1; background: var(--white);
+  border: 1.5px solid var(--border2); border-radius: var(--radius);
+  padding: 10px 14px; color: var(--text); font-size: 13px;
+  outline: none; transition: border-color 0.2s; box-shadow: var(--shadow);
+}
+#searchInput:focus { border-color: var(--accent); }
+#searchInput::placeholder { color: var(--muted); }
+.search-btn {
+  background: var(--accent); color: white; border: none;
+  padding: 10px 20px; border-radius: var(--radius);
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: opacity 0.15s; box-shadow: var(--shadow);
+}
+.search-btn:hover { opacity: .85; }
+
+/* Results table */
+.results-wrap {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow);
+}
+.rt { width: 100%; border-collapse: collapse; }
+.rt th {
+  text-align: left; font-size: 10px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; color: var(--muted);
+  padding: 11px 14px; background: var(--bg); border-bottom: 1px solid var(--border);
+}
+.rt td {
+  padding: 12px 14px; border-bottom: 1px solid var(--border);
+  font-size: 12px; color: var(--mid); vertical-align: middle;
+}
+.rt tbody tr:last-child td { border-bottom: none; }
+.rt tbody tr:hover td { background: var(--bg); }
+.td-primary { font-size: 14px; font-weight: 700; color: var(--text); max-width: 200px; word-break: break-word; line-height: 1.3; }
+.score-badge { background: var(--accent-lt); color: var(--accent-txt); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; transition: all 0.3s; }
+.tbl-btns { display: flex; gap: 4px; flex-wrap: wrap; }
+.tbl-btn {
+  background: var(--bg); border: 1px solid var(--border);
+  color: var(--mid); font-size: 10px; font-weight: 600;
+  padding: 4px 9px; border-radius: 5px; cursor: pointer;
+  transition: all 0.12s; white-space: nowrap;
+}
+.tbl-btn:hover { background: var(--accent-lt); color: var(--accent-txt); border-color: var(--accent-lt); }
+
+.empty-state { text-align: center; padding: 48px 24px; }
+.empty-icon { font-size: 32px; margin-bottom: 10px; opacity: 0.5; display: block; }
+.empty-text { font-size: 13px; color: var(--muted); }
+
+/* ═══════════════════════════════════════════
+   DOCS PANEL
+═══════════════════════════════════════════ */
+.docs-body { flex: 1; overflow-y: auto; padding: 24px 28px; }
+.docs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.doc-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 18px;
+  box-shadow: var(--shadow);
+}
+.doc-card-icon { font-size: 24px; margin-bottom: 10px; display: block; }
+.doc-card-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.doc-card-desc { font-size: 12px; color: var(--mid); line-height: 1.6; margin-bottom: 12px; }
+.doc-badge {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.8px; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 4px;
+  background: var(--accent-lt); color: var(--accent-txt);
+  transition: all 0.3s;
+}
+
+/* ═══════════════════════════════════════════
+   ACTION RESULT MODAL
+═══════════════════════════════════════════ */
+.modal-bg {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 500; backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.modal-bg.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); width: 520px; max-width: 94vw;
+  max-height: 82vh; display: flex; flex-direction: column;
+  box-shadow: var(--shadow-xl);
+  transform: scale(0.95) translateY(10px); transition: transform 0.2s;
+}
+.modal-bg.open .modal { transform: scale(1) translateY(0); }
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.modal-title { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; }
+.modal-close {
+  background: none; border: none; width: 28px; height: 28px;
+  border-radius: 6px; color: var(--muted); font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.12s;
+}
+.modal-close:hover { background: var(--bg); color: var(--text); }
+.modal-body { padding: 20px; overflow-y: auto; flex: 1; font-size: 13px; line-height: 1.75; color: var(--mid); }
+.modal-foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; gap: 8px; justify-content: flex-end; flex-shrink: 0; }
+.modal-btn {
+  padding: 8px 18px; border-radius: var(--radius); border: none;
+  font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+}
+.modal-btn.primary { background: var(--accent); color: white; }
+.modal-btn.primary:hover { background: var(--accent-dk); }
+.modal-btn.ghost { background: var(--bg); color: var(--mid); border: 1px solid var(--border); }
+.modal-btn.ghost:hover { color: var(--text); }
+
+/* Modal content components */
+.code-box {
+  background: #1E293B; border-radius: var(--radius-lg);
+  padding: 16px; font-family: 'DM Mono', monospace;
+  font-size: 11.5px; line-height: 1.6; color: #93C5FD;
+  white-space: pre-wrap; word-break: break-all;
+  max-height: 280px; overflow-y: auto; margin-bottom: 14px;
+}
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.stat-box {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 14px; text-align: center;
+}
+.stat-val { font-size: 22px; font-weight: 800; color: var(--text); display: block; letter-spacing: -0.5px; }
+.stat-key { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 500; }
+.related-list { display: flex; flex-direction: column; gap: 8px; }
+.related-item {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 12px 14px;
+}
+.related-title { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 4px; line-height: 1.4; }
+.related-meta { font-size: 11px; color: var(--muted); display: flex; gap: 12px; }
+.order-tbl { width: 100%; border-collapse: collapse; }
+.order-tbl td { padding: 5px 0; font-size: 12px; border-bottom: 1px solid var(--border); }
+.order-tbl td:first-child { color: var(--muted); width: 130px; font-size: 11px; }
+.order-tbl tr:last-child td { border-bottom: none; }
+.modal-note { font-size: 11px; color: var(--muted); margin-top: 10px; }
+.modal-success { display: flex; align-items: center; gap: 8px; color: var(--success); font-weight: 600; margin-bottom: 12px; }
+
+/* ═══════════════════════════════════════════
+   ADMIN PANEL SLIDE-OVER
+═══════════════════════════════════════════ */
+.panel-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 600;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s;
+  backdrop-filter: blur(2px);
+}
+.panel-overlay.open { opacity: 1; pointer-events: all; }
+.slide-panel {
+  position: fixed; top: 0; right: 0; bottom: 0;
+  width: 480px; max-width: 94vw;
+  background: var(--white); border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-xl);
+  transform: translateX(100%); transition: transform 0.25s ease;
+  display: flex; flex-direction: column; overflow: hidden;
+  z-index: 601;
+}
+.panel-overlay.open .slide-panel { transform: translateX(0); }
+.slide-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.slide-title { font-size: 15px; font-weight: 700; }
+.slide-close {
+  background: none; border: none; width: 30px; height: 30px;
+  border-radius: 7px; color: var(--muted); font-size: 14px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.12s;
+}
+.slide-close:hover { background: var(--bg); color: var(--text); }
+.slide-body { flex: 1; overflow-y: auto; padding: 20px; }
+
+/* Admin panel components */
+.admin-section { margin-bottom: 24px; }
+.admin-section-title { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.backend-cards { display: flex; flex-direction: column; gap: 8px; }
+.backend-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.bc-icon { font-size: 20px; }
+.bc-info { flex: 1; }
+.bc-name { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.bc-meta { font-size: 11px; color: var(--muted); }
+.bc-badge {
+  font-size: 10px; font-weight: 700; padding: 3px 9px;
+  border-radius: 99px; letter-spacing: 0.3px;
+}
+.bc-badge.online { background: #D1FAE5; color: #065F46; }
+.bc-badge.offline { background: #FEE2E2; color: #991B1B; }
+.bc-actions { display: flex; flex-direction: column; gap: 4px; }
+.bc-btn {
+  background: var(--white); border: 1px solid var(--border);
+  color: var(--mid); font-size: 11px; font-weight: 500;
+  padding: 4px 10px; border-radius: 5px; cursor: pointer; transition: all 0.12s;
+}
+.bc-btn:hover { border-color: var(--accent-lt); color: var(--accent); }
+
+.query-log { display: flex; flex-direction: column; gap: 6px; }
+.log-item {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 8px 12px;
+  font-size: 11px;
+}
+.log-query { color: var(--text); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.log-meta { color: var(--muted); margin-top: 2px; display: flex; gap: 10px; }
+
+.metrics-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.metric-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 12px; text-align: center; }
+.metric-val { font-size: 20px; font-weight: 800; color: var(--text); display: block; }
+.metric-key { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+/* ═══════════════════════════════════════════
+   USER PANEL SLIDE-OVER
+═══════════════════════════════════════════ */
+.user-avatar-btn {
+  width: 30px; height: 30px;
+  border-radius: 50%; background: var(--accent);
+  color: white; font-size: 12px; font-weight: 700;
+  border: none; cursor: pointer; display: flex;
+  align-items: center; justify-content: center;
+  transition: opacity 0.15s;
+}
+.user-avatar-btn:hover { opacity: .85; }
+
+.user-info { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; padding: 16px; background: var(--bg); border-radius: var(--radius-lg); border: 1px solid var(--border); }
+.user-av { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: white; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.user-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.user-role { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.wishlist-items { display: flex; flex-direction: column; gap: 6px; }
+.wish-item { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
+.wish-info { flex: 1; }
+.wish-name { font-size: 12px; font-weight: 600; color: var(--text); }
+.wish-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.wish-remove { background: none; border: none; color: var(--muted); font-size: 14px; cursor: pointer; padding: 2px 4px; border-radius: 4px; transition: all 0.12s; }
+.wish-remove:hover { color: var(--danger); background: #FEE2E2; }
+
+.recent-searches { display: flex; flex-direction: column; gap: 4px; }
+.rs-item { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: var(--radius); cursor: pointer; transition: all 0.12s; }
+.rs-item:hover { background: var(--bg); }
+.rs-text { font-size: 12px; color: var(--mid); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rs-ds { font-size: 10px; color: var(--muted); white-space: nowrap; }
+
+.settings-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.settings-row:last-child { border-bottom: none; }
+.settings-label { font-size: 13px; color: var(--text); font-weight: 500; }
+.settings-sub { font-size: 11px; color: var(--muted); }
+.toggle {
+  width: 36px; height: 20px; border-radius: 99px;
+  background: var(--dim); cursor: pointer; position: relative;
+  transition: background 0.2s; border: none;
+}
+.toggle.on { background: var(--accent); }
+.toggle::after { content: ''; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: white; top: 3px; left: 3px; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+.toggle.on::after { transform: translateX(16px); }
+
+/* ═══════════════════════════════════════════
+   TOAST NOTIFICATIONS
+═══════════════════════════════════════════ */
+.toast-stack { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 6px; z-index: 9000; pointer-events: none; }
+.toast {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 10px 16px;
+  font-size: 12px; font-weight: 500; color: var(--text);
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: var(--shadow-lg); pointer-events: all;
+  animation: toastSlide 0.25s ease-out; max-width: 300px;
+}
+.toast.success { border-left: 3px solid var(--success); }
+.toast.error   { border-left: 3px solid var(--danger); }
+.toast.info    { border-left: 3px solid var(--accent); }
+@keyframes toastSlide { from { opacity:0; transform:translateX(12px); } to { opacity:1; transform:translateX(0); } }
+
+/* ═══════════════════════════════════════════
+   LOADING BAR
+═══════════════════════════════════════════ */
+#ldBar { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-lt)); transform-origin: left; transform: scaleX(0); z-index: 9999; transition: background 0.3s; }
+#ldBar.go { animation: ldAnim 1.4s ease-in-out infinite; }
+@keyframes ldAnim { 0%{transform:scaleX(0)} 50%{transform:scaleX(.7) translateX(30%)} 100%{transform:scaleX(0) translateX(100%)} }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 2px; }
+
+/* Misc */
+.divider { height: 1px; background: var(--border); margin: 14px 0; }
+.tag-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+.tag-re { background: var(--re-lt); color: var(--re-txt); }
+.tag-ec { background: var(--ec-lt); color: var(--ec-txt); }
+.tag-ax { background: var(--ax-lt); color: var(--ax-txt); }
+</style>
+</head>
+<body>
+<div id="ldBar"></div>
+
+<!-- ═══════════════════════════ ACTION MODAL ═══════════════════════════ -->
+<div class="modal-bg" id="actionModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">Result</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot">
+      <button class="modal-btn ghost" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ ADMIN PANEL ════════════════════════════ -->
+<div class="panel-overlay" id="adminOverlay" onclick="if(event.target===this)closeAdmin()">
+  <div class="slide-panel">
+    <div class="slide-head">
+      <div class="slide-title">⚙️ Admin Panel</div>
+      <button class="slide-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="slide-body">
+
+      <div class="admin-section">
+        <div class="admin-section-title">Backend Health</div>
+        <div class="backend-cards" id="backendCards">
+          <div style="color:var(--muted);font-size:12px">Checking backends...</div>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <div class="admin-section-title">Platform Metrics</div>
+        <div class="metrics-grid">
+          <div class="metric-box"><span class="metric-val" id="mTotal">0</span><div class="metric-key">Total Queries</div></div>
+          <div class="metric-box"><span class="metric-val" id="mAvgMs">—</span><div class="metric-key">Avg Latency</div></div>
+          <div class="metric-box"><span class="metric-val" id="mOnline">0/3</span><div class="metric-key">Backends Up</div></div>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <div class="admin-section-title">Query Log (last 20)</div>
+        <div class="query-log" id="queryLog">
+          <div style="color:var(--muted);font-size:12px">No queries yet.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ USER PANEL ═════════════════════════════ -->
+<div class="panel-overlay" id="userOverlay" onclick="if(event.target===this)closeUser()">
+  <div class="slide-panel">
+    <div class="slide-head">
+      <div class="slide-title">👤 My Account</div>
+      <button class="slide-close" onclick="closeUser()">✕</button>
+    </div>
+    <div class="slide-body">
+
+      <div class="user-info">
+        <div class="user-av">U</div>
+        <div>
+          <div class="user-name">User</div>
+          <div class="user-role">DataMind Prototype · All datasets</div>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <div class="admin-section-title">Recent Searches</div>
+        <div class="recent-searches" id="recentSearches">
+          <div style="color:var(--muted);font-size:12px">No searches yet.</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="admin-section">
+        <div class="admin-section-title">Saved Wishlist (E-Commerce)</div>
+        <div class="wishlist-items" id="wishlistItems">
+          <div style="color:var(--muted);font-size:12px">No saved items.</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="admin-section">
+        <div class="admin-section-title">Settings</div>
+        <div class="settings-row">
+          <div><div class="settings-label">Show reasoning</div><div class="settings-sub">Display agent reasoning under each response</div></div>
+          <button class="toggle on" id="showReasoningToggle" onclick="toggleSetting('showReasoning',this)"></button>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label">Sound effects</div><div class="settings-sub">Play a sound when response arrives</div></div>
+          <button class="toggle" id="soundToggle" onclick="toggleSetting('sound',this)"></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ TOP NAV ═══════════════════════════════ -->
+<nav class="topnav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-mark" id="logoMark">D</div>
+    <span class="nav-logo-text">Data<span id="logoSuffix">Mind</span></span>
+  </a>
+
+  <div class="ds-tabs" id="dsTabs">
+    <button class="ds-tab" id="tab-realestate" data-ds="realestate">
+      <span class="ds-dot"></span> 🏛 EstateAI
+    </button>
+    <button class="ds-tab" id="tab-ecommerce" data-ds="ecommerce">
+      <span class="ds-dot"></span> 🛒 BazarPK
+    </button>
+    <button class="ds-tab" id="tab-arxiv" data-ds="arxiv">
+      <span class="ds-dot"></span> 🔬 ScholarAI
+    </button>
+  </div>
+
+  <div class="nav-right">
+    <div class="nav-status">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusTxt">—</span>
+    </div>
+    <button class="nav-icon-btn" onclick="openAdmin()" title="Admin Panel">⚙️</button>
+    <button class="user-avatar-btn" onclick="openUser()" title="My Account">U</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ APP LAYOUT ════════════════════════════ -->
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Quick Search</div>
+    </div>
+    <!-- FIX: uses data-query, event delegation handles click — no onclick string issues -->
+    <div class="sidebar-list" id="sidebarList"></div>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Recent</div>
+    </div>
+    <div class="recent-list" id="recentList"></div>
+  </aside>
+
+  <!-- Main content -->
+  <div class="main">
+    <div class="content-tabs">
+      <button class="content-tab active" id="ctab-chat"      data-tab="chat">Chat</button>
+      <button class="content-tab"        id="ctab-search"    data-tab="search">Search</button>
+      <button class="content-tab"        id="ctab-docs"      data-tab="docs">Docs</button>
+    </div>
+
+    <!-- CHAT PANEL -->
+    <div class="panel active" id="panel-chat">
+      <div class="chat-body" id="chatBody"></div>
+      <div class="chat-input-area">
+        <div class="input-box">
+          <textarea id="queryInput" placeholder="Ask anything..." rows="1"
+            oninput="autoResize(this)" onkeydown="handleKey(event)"></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendChat()">↑</button>
+        </div>
+        <div class="input-hints">
+          <span><kbd>Enter</kbd> send &nbsp; <kbd>Shift+Enter</kbd> new line &nbsp; <kbd>↑</kbd> recall last</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH PANEL -->
+    <div class="panel" id="panel-search">
+      <div class="search-body">
+        <div class="panel-heading" id="spHeading">Search</div>
+        <div class="panel-sub" id="spSub">Fast semantic search · No LLM</div>
+        <div class="search-row">
+          <input id="searchInput" type="text" placeholder="Enter search query..."
+            onkeydown="if(event.key==='Enter')runSearch()">
+          <button class="search-btn" onclick="runSearch()">Search</button>
+        </div>
+        <div id="searchResults">
+          <div class="empty-state">
+            <span class="empty-icon" id="spEmptyIcon">🔍</span>
+            <div class="empty-text" id="spEmptyText">Enter a query to search</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOCS PANEL -->
+    <div class="panel" id="panel-docs">
+      <div class="docs-body">
+        <div class="panel-heading">Automations</div>
+        <div class="panel-sub">Action buttons on result cards trigger these workflows</div>
+        <div class="docs-grid" id="docsGrid"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-stack" id="toasts"></div>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+'use strict';
+
+// ═══════════════════════════════════════════
+//  DATASET CONFIGURATIONS
+// ═══════════════════════════════════════════
+const DS = {
+  realestate: {
+    id:'realestate', port:8000, icon:'🏛', name:'EstateAI',
+    color:'--re-main', ltColor:'--re-lt', txtColor:'--re-txt',
+    accentHex:'#2563EB', ltHex:'#DBEAFE', dkHex:'#1D4ED8',
+    eyebrow:'Real Estate Intelligence',
+    titleA:'Find your perfect ', titleB:'property',
+    desc:'Search 99,999 US listings using natural language. Ask about price, location, bedrooms — in plain English.',
+    placeholder:'Ask about properties, prices, locations...',
+    spHeading:'Property Search', spSub:'Semantic + metadata filtered search · No LLM · Fastest results',
+    spEmptyIcon:'🏠', spEmptyText:'Search 99,999 US property listings',
+    quickQueries:[
+      {icon:'🏠',tag:'Search',  label:'3 bed · Chicago · $500k',       query:'3 bedroom house in Chicago under 500000'},
+      {icon:'💰',tag:'Budget',  label:'Cheap house in Dallas',          query:'cheap house in Dallas'},
+      {icon:'🏡',tag:'Search',  label:'2 bed · Atlanta · affordable',   query:'affordable 2 bed home in Atlanta'},
+      {icon:'📊',tag:'Insights',label:'Price analysis · Chicago',       query:'average price for homes in Chicago'},
+      {icon:'📈',tag:'Market',  label:'Is Dallas expensive?',           query:'is it expensive to buy in Dallas?'},
+      {icon:'🔍',tag:'Search',  label:'Houston · under $300k',          query:'show me homes in Houston under 300000'},
+    ],
+    welcomeCards:[
+      {icon:'🏠',label:'Property Search', text:'3 bed in Chicago under $500k',    query:'3 bedroom house in Chicago under 500000'},
+      {icon:'💰',label:'Budget Search',   text:'Cheap house in Dallas',           query:'cheap house in Dallas'},
+      {icon:'📊',label:'Price Insights',  text:'Average home prices in Atlanta',  query:'average price for homes in Atlanta'},
+      {icon:'📈',label:'Market Analysis', text:'Is Chicago expensive to buy in?', query:'is it expensive to buy in Chicago?'},
+    ],
+    actions:[
+      {name:'analyze_deal',label:'Analyze',icon:'📊'},
+      {name:'book_tour',   label:'Tour',   icon:'📅'},
+      {name:'make_offer',  label:'Offer',  icon:'✍️'},
+    ],
+    docs:[
+      {icon:'📊',title:'Deal Analysis',     desc:'Calculates mortgage estimate (monthly, total, down payment) and sends to n8n for PDF report generation.',badge:'n8n'},
+      {icon:'✍️',title:'Offer Letter',      desc:'Validates your offer amount, calculates offer-to-list ratio, and triggers n8n to generate an offer letter.',badge:'n8n'},
+      {icon:'📅',title:'Tour Booking',      desc:'Generates a unique confirmation ID and triggers n8n to send a Gmail confirmation and Google Calendar invite.',badge:'n8n'},
+    ],
+    primaryField:'price',
+    detailFields:['bed','bath','house_size'],
+    locField:'city', loc2Field:'state',
+    fmtPrimary: v => v ? '$'+Number(v).toLocaleString() : 'N/A',
+  },
+  ecommerce: {
+    id:'ecommerce', port:8001, icon:'🛒', name:'BazarPK',
+    color:'--ec-main', ltColor:'--ec-lt', txtColor:'--ec-txt',
+    accentHex:'#059669', ltHex:'#D1FAE5', dkHex:'#047857',
+    eyebrow:'E-Commerce Intelligence',
+    titleA:'Explore ', titleB:'100k orders',
+    desc:"Pakistan's largest e-commerce dataset. 100,000 orders across categories, priced in PKR, searchable by natural language.",
+    placeholder:'Search by category, price in PKR, payment method, status...',
+    spHeading:'Order Search', spSub:'Semantic search across 100,000 orders · No LLM',
+    spEmptyIcon:'🛒', spEmptyText:"Search 100,000 Pakistan e-commerce orders",
+    quickQueries:[
+      {icon:'👔',tag:'Category',label:"Men's Fashion orders",           query:"Men's Fashion orders"},
+      {icon:'📱',tag:'Search',  label:'Mobiles under PKR 50,000',       query:'Mobiles Tablets under 50000'},
+      {icon:'📊',tag:'Insights',label:'Average order value analysis',   query:'average price analysis all categories'},
+      {icon:'💵',tag:'Payment', label:'Cash on delivery orders',        query:'cash on delivery cod complete orders'},
+      {icon:'💄',tag:'Category',label:'Beauty & Grooming',              query:'Beauty Grooming products orders'},
+      {icon:'✅',tag:'Search',  label:'Completed orders under PKR 10k', query:'complete status orders under 10000'},
+    ],
+    welcomeCards:[
+      {icon:'👔',label:'Fashion',        text:"Men's Fashion orders",            query:"Men's Fashion orders"},
+      {icon:'📱',label:'Mobiles',        text:'Phones under PKR 50,000',         query:'Mobiles Tablets under 50000'},
+      {icon:'📊',label:'Price Analysis', text:'Average order values by category',query:'average price analysis categories'},
+      {icon:'💵',label:'COD Orders',     text:'Cash on delivery orders',         query:'cash on delivery orders complete'},
+    ],
+    actions:[
+      {name:'track_price',   label:'Price',  icon:'📈'},
+      {name:'export_order',  label:'Export', icon:'📋'},
+      {name:'save_wishlist', label:'Save',   icon:'💾'},
+    ],
+    docs:[
+      {icon:'📈',title:'Price Tracker',   desc:'Fetches live price statistics for a product category from the 100k dataset: min, max, average price and completion rate.',badge:'Python'},
+      {icon:'📋',title:'Order Export',    desc:'Formats the complete order record with all fields into a copyable table — no expiry, always available.',badge:'Python'},
+      {icon:'💾',title:'Wishlist',        desc:'Saves order to a local wishlist.json file. View and manage saved items in the User Panel.',badge:'Python'},
+    ],
+    primaryField:'price',
+    detailFields:['category_name_1','status','payment_method'],
+    locField:'category_name_1', loc2Field:'status',
+    fmtPrimary: v => v ? 'PKR '+Number(v).toLocaleString() : 'N/A',
+  },
+  arxiv: {
+    id:'arxiv', port:8002, icon:'🔬', name:'ScholarAI',
+    color:'--ax-main', ltColor:'--ax-lt', txtColor:'--ax-txt',
+    accentHex:'#7C3AED', ltHex:'#EDE9FE', dkHex:'#6D28D9',
+    eyebrow:'Research Intelligence',
+    titleA:'Discover ', titleB:'research',
+    desc:'100,000 arXiv papers from 2007–2025. Machine Learning, Physics, Math, CS. Search, cite, find related work.',
+    placeholder:'Search by topic, category (cs.LG, cs.AI), or author...',
+    spHeading:'Paper Search', spSub:'Semantic search across 100,000 arXiv papers · No LLM',
+    spEmptyIcon:'🔬', spEmptyText:'Search 100,000 arXiv research papers',
+    quickQueries:[
+      {icon:'🤖',tag:'ML',      label:'Machine Learning · cs.LG',       query:'machine learning papers cs.LG deep learning'},
+      {icon:'💬',tag:'NLP',     label:'NLP & Language Models · cs.CL',  query:'natural language processing cs.CL transformers'},
+      {icon:'👁️',tag:'CV',     label:'Computer Vision 2024 · cs.CV',   query:'computer vision image recognition cs.CV 2024'},
+      {icon:'⚛️',tag:'Physics',label:'Quantum Physics · quant-ph',      query:'quantum physics quant-ph entanglement'},
+      {icon:'🧠',tag:'AI',      label:'AI papers since 2022',           query:'artificial intelligence cs.AI 2022 2023 2024'},
+      {icon:'🔍',tag:'RAG',     label:'Retrieval-Augmented Generation', query:'retrieval augmented generation RAG papers'},
+    ],
+    welcomeCards:[
+      {icon:'🤖',label:'Machine Learning', text:'Papers on ML & deep learning', query:'machine learning deep learning cs.LG'},
+      {icon:'💬',label:'NLP',              text:'Language models & NLP papers', query:'large language models NLP cs.CL'},
+      {icon:'👁️',label:'Computer Vision', text:'Vision & image recognition',   query:'computer vision image recognition cs.CV'},
+      {icon:'🔍',label:'RAG Research',    text:'Retrieval-Augmented Generation', query:'retrieval augmented generation papers'},
+    ],
+    actions:[
+      {name:'export_bibtex',  label:'BibTeX',  icon:'📝'},
+      {name:'paper_summary',  label:'Summary', icon:'📄'},
+      {name:'find_related',   label:'Related', icon:'🔗'},
+    ],
+    docs:[
+      {icon:'📝',title:'BibTeX Export', desc:'Generates a real BibTeX citation from paper metadata (title, authors, year, arXiv ID). Copyable directly into LaTeX.',badge:'Python'},
+      {icon:'📄',title:'Paper Summary', desc:'Returns structured paper details: title, authors, year, categories, abstract (first 500 chars), and arXiv URL.',badge:'Python'},
+      {icon:'🔗',title:'Related Papers',desc:'Runs semantic search to find up to 4 papers on similar topics, ranked by similarity score.',badge:'Python'},
+    ],
+    primaryField:'title',
+    detailFields:['categories','Year'],
+    locField:'categories', loc2Field:'Year',
+    fmtPrimary: v => v ? String(v).substring(0,55)+(String(v).length>55?'…':'') : 'N/A',
+  },
+};
+
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+let activeDsId    = 'realestate';
+let API           = 'http://127.0.0.1:8000';
+let lastQuery     = '';
+const chatHistory = {realestate:null, ecommerce:null, arxiv:null};
+const queryLog    = []; // [{time, query, ds, latencyMs, count}]
+let totalQueries  = 0;
+let totalLatency  = 0;
+let onlineCount   = 0;
+let settings      = { showReasoning: true, sound: false };
+
+// Load settings from localStorage
+try {
+  const s = JSON.parse(localStorage.getItem('dm_settings') || '{}');
+  Object.assign(settings, s);
+} catch {}
+
+// Recent searches (cross-session)
+function getRecent() {
+  try { return JSON.parse(localStorage.getItem('dm_recent') || '[]'); } catch { return []; }
+}
+function addRecent(q, dsId) {
+  let r = getRecent();
+  r = r.filter(i => i.q !== q);
+  r.unshift({q, ds:dsId, t: new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})});
+  if (r.length > 20) r = r.slice(0,20);
+  localStorage.setItem('dm_recent', JSON.stringify(r));
+}
+
+// Wishlist (ecommerce)
+function getWishlist() {
+  try { return JSON.parse(localStorage.getItem('dm_wishlist') || '[]'); } catch { return []; }
+}
+function saveWishlist(list) {
+  localStorage.setItem('dm_wishlist', JSON.stringify(list));
+}
+
+// ═══════════════════════════════════════════
+//  DATASET SWITCHING
+// ═══════════════════════════════════════════
+function switchDS(id) {
+  if (!DS[id]) return;
+  if (id === activeDsId) return;
+
+  // Save current chat
+  chatHistory[activeDsId] = document.getElementById('chatBody').innerHTML;
+
+  activeDsId = id;
+  const ds   = DS[id];
+  API        = `http://127.0.0.1:${ds.port}`;
+
+  // ── CSS accent colours ──────────────────────────────────────
+  document.documentElement.style.setProperty('--accent',    ds.accentHex);
+  document.documentElement.style.setProperty('--accent-lt', ds.ltHex);
+  document.documentElement.style.setProperty('--accent-dk', ds.dkHex);
+  document.documentElement.style.setProperty('--accent-txt',ds.dkHex);
+
+  // ── Nav: tab states ─────────────────────────────────────────
+  document.querySelectorAll('.ds-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(`tab-${id}`).classList.add('active');
+
+  // ── Search panel ─────────────────────────────────────────────
+  document.getElementById('spHeading').textContent  = ds.spHeading;
+  document.getElementById('spSub').textContent      = ds.spSub;
+  
+  document.getElementById('searchResults').innerHTML =
+    `<div class="empty-state"><span class="empty-icon">${ds.spEmptyIcon}</span><div class="empty-text">${ds.spEmptyText}</div></div>`;
+
+  // ── Input placeholder ────────────────────────────────────────
+  document.getElementById('queryInput').placeholder = ds.placeholder;
+
+  // ── Sidebar quick queries (data-query, NO onclick strings) ───
+ document.getElementById('sidebarList').innerHTML =
+  ds.quickQueries.map(q =>
+    `<button class="qs-btn" data-query="${esc(q.query)}">
+       <span class="qs-icon">${q.icon}</span>
+       <span class="qs-meta">
+         <span class="qs-tag">${q.tag}</span>
+         <span class="qs-text">${q.label}</span>
+       </span>
+     </button>`).join('');
+
+  // ── Docs ─────────────────────────────────────────────────────
+  renderDocs();
+
+  // ── Chat: restore or create welcome ──────────────────────────
+  const body = document.getElementById('chatBody');
+  if (chatHistory[id]) {
+    body.innerHTML = chatHistory[id];
+    body.scrollTop = body.scrollHeight;
+  } else {
+    body.innerHTML = buildWelcome(id);
+  }
+
+  // ── Recent list ───────────────────────────────────────────────
+  renderRecentSidebar();
+
+  // ── Reset backend memory on switch ───────────────────────────
+  fetch(`${API}/reset`, {method:'POST'}).catch(()=>{});
+  checkConn();
+}
+
+function buildWelcome(id) {
+  const ds = DS[id];
+  const cards = ds.welcomeCards.map(c =>
+    `<div class="wcard" data-query="${esc(c.query)}">
+       <span class="wcard-icon">${c.icon}</span>
+       <div class="wcard-label">${c.label}</div>
+       <div class="wcard-text">${c.text}</div>
+     </div>`).join('');
+  return `<div class="welcome" id="welcomeEl">
+    <div class="welcome-badge"><span class="dot"></span>${ds.eyebrow}</div>
+    <div class="welcome-title">${ds.titleA}<em>${ds.titleB}</em></div>
+    <div class="welcome-sub">${ds.desc}</div>
+    <div class="welcome-cards">${cards}</div>
+  </div>`;
+}
+
+function renderSidebar() {
+  const ds = DS[activeDsId];
+  document.getElementById('sidebarList').innerHTML =
+    ds.quickQueries.map(q =>
+      `<button class="qs-btn" data-query="${esc(q.query)}">
+         <span class="qs-icon">${q.icon}</span>
+         <span class="qs-meta">
+           <span class="qs-tag">${q.tag}</span>
+           <span class="qs-text">${q.label}</span>
+         </span>
+       </button>`).join('');
+}
+
+function renderDocs() {
+  const ds = DS[activeDsId];
+  document.getElementById('docsGrid').innerHTML =
+    ds.docs.map(d =>
+      `<div class="doc-card">
+         <span class="doc-card-icon">${d.icon}</span>
+         <div class="doc-card-title">${d.title}</div>
+         <div class="doc-card-desc">${d.desc}</div>
+         <span class="doc-badge">${d.badge}</span>
+       </div>`).join('');
+}
+
+function renderRecentSidebar() {
+  const recent = getRecent().filter(r => r.ds === activeDsId).slice(0,6);
+  const el = document.getElementById('recentList');
+  if (!recent.length) { el.innerHTML = ''; return; }
+  el.innerHTML = recent.map(r =>
+    `<button class="recent-btn" data-query="${esc(r.q)}" title="${esc(r.q)}">
+       ${r.q}
+     </button>`).join('');
+}
+
+// ═══════════════════════════════════════════
+//  UTILITY
+// ═══════════════════════════════════════════
+function esc(s) { return String(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function now()  { return new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}); }
+function setLoad(on) {
+  document.getElementById('ldBar').classList.toggle('go', on);
+  document.getElementById('sendBtn').disabled = on;
+}
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 90) + 'px';
+}
+function handleKey(e) {
+  if (e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();}
+  if (e.key==='ArrowUp'&&lastQuery){ document.getElementById('queryInput').value=lastQuery; autoResize(document.getElementById('queryInput')); }
+}
+
+function toast(msg, type='info', ms=3500) {
+  const icons = {success:'✓',error:'✕',info:'ℹ'};
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<span>${icons[type]}</span>${msg}`;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(()=>el.remove(), ms);
+}
+
+function toggleSetting(key, btn) {
+  settings[key] = !settings[key];
+  btn.classList.toggle('on', settings[key]);
+  localStorage.setItem('dm_settings', JSON.stringify(settings));
+}
+
+// ═══════════════════════════════════════════
+//  TABS
+// ═══════════════════════════════════════════
+function switchTab(id) {
+  document.querySelectorAll('.content-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`ctab-${id}`).classList.add('active');
+  document.getElementById(`panel-${id}`).classList.add('active');
+}
+
+// ═══════════════════════════════════════════
+//  CONNECTION CHECK
+// ═══════════════════════════════════════════
+async function checkConn() {
+  const dot = document.getElementById('statusDot');
+  const txt = document.getElementById('statusTxt');
+  try {
+    const r = await fetch(`${API}/info`, {signal:AbortSignal.timeout(3000)});
+    if (r.ok) {
+      const info = await r.json();
+      dot.className = 'status-dot on';
+      txt.textContent = info.doc_count ? info.doc_count.toLocaleString()+' docs' : 'Connected';
+      return true;
+    }
+  } catch {}
+  dot.className = 'status-dot off';
+  txt.textContent = 'Offline';
+  return false;
+}
+
+async function checkAllBackends() {
+  let online = 0;
+  const cards = [];
+  for (const [id, ds] of Object.entries(DS)) {
+    let isOnline = false; let docCount = 0;
+    try {
+      const r = await fetch(`http://127.0.0.1:${ds.port}/info`,{signal:AbortSignal.timeout(2000)});
+      if (r.ok) { const d=await r.json(); isOnline=true; docCount=d.doc_count||0; }
+    } catch {}
+    if (isOnline) online++;
+    // Update tab dot
+    const tab = document.getElementById(`tab-${id}`);
+    if (tab) { tab.classList.toggle('online', isOnline); tab.classList.toggle('offline', !isOnline); }
+    cards.push({id, ds, isOnline, docCount});
+  }
+  onlineCount = online;
+  document.getElementById('mOnline').textContent = `${online}/3`;
+  // Render backend cards in admin
+  document.getElementById('backendCards').innerHTML = cards.map(c => `
+    <div class="backend-card">
+      <span class="bc-icon">${c.ds.icon}</span>
+      <div class="bc-info">
+        <div class="bc-name">${c.ds.name}</div>
+        <div class="bc-meta">Port ${c.ds.port} · ${c.docCount ? c.docCount.toLocaleString()+' docs' : 'No data'}</div>
+      </div>
+      <div class="bc-actions">
+        <span class="bc-badge ${c.isOnline?'online':'offline'}">${c.isOnline?'Online':'Offline'}</span>
+        <button class="bc-btn" onclick="resetMemory('${c.ds.port}')">Reset Memory</button>
+      </div>
+    </div>`).join('');
+}
+
+async function resetMemory(port) {
+  try {
+    await fetch(`http://127.0.0.1:${port}/reset`,{method:'POST'});
+    toast(`Memory reset for port ${port}`,'success');
+  } catch { toast('Backend not reachable','error'); }
+}
+
+// ═══════════════════════════════════════════
+//  CHAT
+// ═══════════════════════════════════════════
+function quickQuery(q) {
+  document.getElementById('queryInput').value = q;
+  switchTab('chat');
+  sendChat();
+}
+
+function buildResultCard(r) {
+  const ds = DS[activeDsId];
+  const m  = r.metadata || {};
+
+  // FIX: store ALL metadata as one JSON blob — no data-* field name issues
+  const metaJson = esc(JSON.stringify(m));
+
+  const primary = ds.fmtPrimary(m[ds.primaryField]);
+  const tags    = ds.detailFields
+    .filter(f => m[f] !== undefined && m[f] !== null && m[f] !== '')
+    .map(f => `<span class="rcard-tag">${m[f]}</span>`).join('');
+  const loc = [m[ds.locField], m[ds.loc2Field]].filter(Boolean).join(' · ') || '—';
+  const acts = ds.actions.map(a =>
+    `<button class="rcard-btn" data-action="${a.name}" title="${a.label}">
+       <span class="bi">${a.icon}</span>${a.label}
+     </button>`).join('');
+
+  return `<div class="rcard" data-meta="${metaJson}">
+    <div class="rcard-top">
+      <div class="rcard-primary">${primary}</div>
+      <div class="rcard-tags">${tags}</div>
+      <div class="rcard-loc">📍 ${loc}</div>
+      <div class="rcard-score">⚡ ${(r.score*100).toFixed(0)}% match</div>
+    </div>
+    <div class="rcard-actions">${acts}</div>
+  </div>`;
+}
+
+function appendMsg(role, content, results, reasoning) {
+  document.getElementById('welcomeEl')?.remove();
+  const ds   = DS[activeDsId];
+  const body = document.getElementById('chatBody');
+  const div  = document.createElement('div');
+  div.className = `msg ${role}`;
+
+  const avatar = role==='user' ? 'U' : ds.icon;
+  const name   = role==='user' ? 'You' : ds.name;
+
+  let html = `
+    <div class="msg-header">
+      <div class="msg-avatar">${avatar}</div>
+      <span class="msg-name">${name}</span>
+      <span class="msg-time">${now()}</span>
+    </div>
+    <div class="msg-body">${content}</div>`;
+  div.innerHTML = html;
+
+  if (results?.length && role==='ai') {
+    const grid = document.createElement('div');
+    grid.className = 'results-grid';
+    grid.innerHTML = results.slice(0,4).map(r=>buildResultCard(r)).join('');
+    div.appendChild(grid);
+  }
+
+  if (reasoning && role==='ai' && settings.showReasoning) {
+    const row = document.createElement('div'); row.className = 'reason-row';
+    const btn = document.createElement('button'); btn.className = 'reason-btn';
+    btn.innerHTML = '▸ Show reasoning';
+    const box = document.createElement('div'); box.className = 'reason-box';
+    box.textContent = reasoning;
+    btn.onclick = () => {
+      const o = box.style.display==='block';
+      box.style.display = o?'none':'block';
+      btn.innerHTML = (o?'▸ Show':'▾ Hide')+' reasoning';
+    };
+    row.appendChild(btn); div.appendChild(row); div.appendChild(box);
+  }
+
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+}
+
+function showTyping() {
+  document.getElementById('welcomeEl')?.remove();
+  const ds   = DS[activeDsId];
+  const body = document.getElementById('chatBody');
+  const div  = document.createElement('div');
+  div.className = 'msg ai'; div.id = 'typingEl';
+  div.innerHTML = `
+    <div class="msg-header"><div class="msg-avatar">${ds.icon}</div><span class="msg-name">${ds.name}</span></div>
+    <div class="typing-wrap"><div class="typing"><span></span><span></span><span></span></div></div>`;
+  body.appendChild(div); body.scrollTop = body.scrollHeight;
+}
+function removeTyping() { document.getElementById('typingEl')?.remove(); }
+
+async function sendChat() {
+  const inp = document.getElementById('queryInput');
+  const q   = inp.value.trim();
+  if (!q) return;
+  lastQuery = q; inp.value = ''; autoResize(inp);
+  addRecent(q, activeDsId);
+  renderRecentSidebar();
+  appendMsg('user', q);
+  showTyping(); setLoad(true);
+  const t0 = Date.now();
+  try {
+    const res  = await fetch(`${API}/ask`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,k:5})});
+    const data = await res.json();
+    const ms   = Date.now()-t0;
+    removeTyping();
+    if (res.ok) {
+      appendMsg('ai', data.answer, data.results, data.reasoning);
+      // Log query
+      totalQueries++; totalLatency+=ms;
+      queryLog.unshift({time:now(),query:q,ds:activeDsId,latencyMs:ms,count:data.count||0});
+      if (queryLog.length>50) queryLog.pop();
+      document.getElementById('mTotal').textContent = totalQueries;
+      document.getElementById('mAvgMs').textContent = Math.round(totalLatency/totalQueries)+'ms';
+      renderQueryLog();
+    } else {
+      appendMsg('ai',`⚠ ${data.detail||'Something went wrong'}`,null,null);
+    }
+  } catch {
+    removeTyping();
+    appendMsg('ai','⚠ Cannot reach the backend. Is the server running?',null,null);
+    toast('Backend unreachable','error');
+  }
+  setLoad(false);
+}
+
+// ═══════════════════════════════════════════
+//  SEARCH PANEL
+// ═══════════════════════════════════════════
+async function runSearch() {
+  const q  = document.getElementById('searchInput').value.trim();
+  if (!q) return;
+  const ds = DS[activeDsId];
+  setLoad(true);
+  document.getElementById('searchResults').innerHTML = '<div class="empty-state"><span class="empty-icon">⏳</span><div class="empty-text">Searching...</div></div>';
+  try {
+    const res  = await fetch(`${API}/search?q=${encodeURIComponent(q)}&k=10`);
+    const data = await res.json();
+    if (!data.results?.length) {
+      document.getElementById('searchResults').innerHTML =
+        `<div class="empty-state"><span class="empty-icon">${ds.spEmptyIcon}</span><div class="empty-text">No results found for "${q}"</div></div>`;
+    } else {
+      const rows = data.results.map(r => {
+        const m  = r.metadata||{};
+        const pv = ds.fmtPrimary(m[ds.primaryField]);
+        const det = ds.detailFields.filter(f=>m[f]!==undefined&&m[f]!=='').map(f=>`${m[f]} ${f.replace(/_/g,' ')}`).join(' · ') || '—';
+        const loc = [m[ds.locField],m[ds.loc2Field]].filter(Boolean).join(', ') || '—';
+        const metaJson = esc(JSON.stringify(m));
+        const acts = ds.actions.map(a =>
+          `<button class="tbl-btn" data-action="${a.name}" data-meta="${metaJson}">${a.icon} ${a.label}</button>`
+        ).join('');
+        return `<tr>
+          <td><div class="td-primary">${pv}</div></td>
+          <td>${det}</td>
+          <td>${loc}</td>
+          <td><span class="score-badge">${(r.score*100).toFixed(0)}%</span></td>
+          <td><div class="tbl-btns">${acts}</div></td>
+        </tr>`;
+      }).join('');
+      document.getElementById('searchResults').innerHTML = `
+        <div style="font-size:11px;color:var(--muted);margin-bottom:12px;font-weight:500">${data.count} results for "${q}"</div>
+        <div class="results-wrap">
+          <table class="rt">
+            <thead><tr><th>Primary</th><th>Details</th><th>Location</th><th>Match</th><th>Actions</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+    }
+  } catch {
+    document.getElementById('searchResults').innerHTML = '<div class="empty-state"><span class="empty-icon">⚠️</span><div class="empty-text">Backend unreachable</div></div>';
+    toast('Search failed','error');
+  }
+  setLoad(false);
+}
+
+// ═══════════════════════════════════════════
+//  ACTION HANDLER
+//  FIX: reads data-meta JSON — works for ALL field names
+// ═══════════════════════════════════════════
+async function runAction(actionName, metadata) {
+  const ds = DS[activeDsId];
+
+  // ── Real Estate: specific endpoints (n8n) ───────────────
+  if (ds.id === 'realestate') {
+    if (actionName==='analyze_deal') {
+      const email = prompt('Your email for the deal analysis:'); if (!email) return;
+      toast('Calculating mortgage...','info');
+      const r = await post(`${API}/analyze_deal`,{
+        address:`Property #${metadata.row_index||''}`,
+        city:metadata.city||'', state:metadata.state||'',
+        price:parseFloat(metadata.price)||0,
+        bed:parseInt(metadata.bed)||0, bath:parseFloat(metadata.bath)||0,
+        house_size:parseInt(metadata.house_size)||null,
+        down_payment_pct:20, interest_rate:7.0, loan_years:30, user_email:email
+      });
+      if (r.ok) {
+        const mg = r.data.mortgage_estimate||{};
+        showModal('📊 Deal Analysis', `
+          <div class="stat-grid">
+            <div class="stat-box"><span class="stat-val">$${(mg.monthly_payment||0).toLocaleString()}</span><div class="stat-key">Monthly Payment</div></div>
+            <div class="stat-box"><span class="stat-val">$${(mg.down_payment||0).toLocaleString()}</span><div class="stat-key">Down Payment (20%)</div></div>
+            <div class="stat-box"><span class="stat-val">$${(mg.loan_amount||0).toLocaleString()}</span><div class="stat-key">Loan Amount</div></div>
+            <div class="stat-box"><span class="stat-val">$${(mg.total_paid||0).toLocaleString()}</span><div class="stat-key">Total Over 30 Years</div></div>
+          </div>
+          <div class="modal-note">Rate: ${mg.interest_rate_pct||7}% APR · Sent to n8n workflow</div>`);
+      }
+      return;
+    }
+    if (actionName==='book_tour') {
+      const name=prompt('Your name:'); if(!name) return;
+      const email=prompt('Your email:'); if(!email) return;
+      const date=prompt('Date (YYYY-MM-DD):'); if(!date) return;
+      const time=prompt('Preferred time (e.g. 10:00 AM):') || '';
+      toast('Booking tour...','info');
+      const r = await post(`${API}/book_tour`,{
+        address:`Property #${metadata.row_index||''}`,
+        city:metadata.city||'',state:metadata.state||'',
+        price:parseFloat(metadata.price)||0,
+        name,email,preferred_date:date,preferred_time:time,
+        user_email:email,date_time:date,note:''
+      });
+      if (r.ok) {
+        showModal('📅 Tour Booked!',`
+          <div class="modal-success">✓ Confirmation sent via n8n</div>
+          <table class="order-tbl">
+            <tr><td>Confirmation ID</td><td>${r.data.confirmation_id}</td></tr>
+            <tr><td>Property</td><td>Property #${metadata.row_index||''}, ${metadata.city||''}</td></tr>
+            <tr><td>Date</td><td>${date}${time?' at '+time:''}</td></tr>
+            <tr><td>Contact</td><td>${email}</td></tr>
+          </table>
+          <div class="modal-note">Google Calendar invite and Gmail confirmation sent via n8n</div>`);
+      }
+      return;
+    }
+    if (actionName==='make_offer') {
+      const name=prompt('Your full name:'); if(!name) return;
+      const email=prompt('Your email:'); if(!email) return;
+      const price = parseFloat(metadata.price)||0;
+      const amount=prompt(`Offer amount (list: $${price.toLocaleString()}):`); if(!amount) return;
+      const msg=prompt('Message to seller (optional):') || '';
+      toast('Submitting offer...','info');
+      const offerAmt = parseFloat(amount.replace(/[^0-9.]/g,''))||0;
+      const r = await post(`${API}/make_offer`,{
+        address:`Property #${metadata.row_index||''}`,
+        city:metadata.city||'',state:metadata.state||'',
+        list_price:price, offer_price:offerAmt,
+        buyer_name:name, buyer_email:email,
+        user_email:email, offer_amount:offerAmt, message:msg
+      });
+      if (r.ok) {
+        showModal('✍️ Offer Submitted',`
+          <div class="modal-success">✓ Offer sent via n8n workflow</div>
+          <table class="order-tbl">
+            <tr><td>Offer Amount</td><td>$${offerAmt.toLocaleString()}</td></tr>
+            <tr><td>List Price</td><td>$${price.toLocaleString()}</td></tr>
+            <tr><td>Offer vs List</td><td>${r.data.offer_to_list_pct}% (${r.data.offer_label})</td></tr>
+            <tr><td>Buyer</td><td>${name}</td></tr>
+            <tr><td>Contact</td><td>${email}</td></tr>
+          </table>
+          <div class="modal-note">n8n will generate an offer letter and notify the listing agent</div>`);
+      }
+      return;
+    }
+  }
+
+  // ── Generic: /action endpoint (Python automations) ───────
+  setButtonLoading(actionName, true);
+  const r = await post(`${API}/action`, {action:actionName, data:metadata});
+  setButtonLoading(actionName, false);
+  if (!r.ok) return;
+  const d = r.data;
+
+  // ── arXiv display ────────────────────────────────────────
+  if (actionName==='export_bibtex' && d.bibtex) {
+    showModal('📝 BibTeX Citation',
+      `<div style="font-size:12px;color:var(--mid);margin-bottom:12px">Generated for: <em>${d.message||''}</em></div>
+       <div class="code-box">${d.bibtex.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`,
+      [{label:'Copy BibTeX', fn:()=>{ navigator.clipboard.writeText(d.bibtex); toast('Copied to clipboard!','success'); }}]
+    ); return;
+  }
+  if (actionName==='paper_summary' && d.summary) {
+    const s=d.summary;
+    showModal('📄 Paper Summary',`
+      <div style="margin-bottom:14px">
+        <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px;line-height:1.4">${s.title||'N/A'}</div>
+        <div style="font-size:12px;color:var(--mid);margin-bottom:4px">${s.authors||'N/A'}</div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <span class="tag-pill tag-ax">${s.categories||''}</span>
+          <span class="tag-pill" style="background:var(--bg);color:var(--mid)">${s.year||''}</span>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--mid);line-height:1.8;margin-bottom:12px">${s.abstract||'No abstract.'}</div>
+      ${s.arxiv_url?`<div style="font-size:11px"><a href="${s.arxiv_url}" target="_blank" style="color:var(--accent)">↗ ${s.arxiv_url}</a></div>`:''}
+    `); return;
+  }
+  if (actionName==='find_related' && d.related) {
+    const items = d.related.length
+      ? d.related.map(p=>`<div class="related-item"><div class="related-title">${p.title||'Unknown'}</div><div class="related-meta"><span>${p.categories||''}</span><span>${p.year||''}</span><span>${p.score||0}% match</span></div></div>`).join('')
+      : '<div style="color:var(--muted);font-size:12px">No related papers found.</div>';
+    showModal(`🔗 Related Papers (${d.count||0})`,
+      `<div style="font-size:12px;color:var(--mid);margin-bottom:12px">Based on: <em>${d.based_on||''}</em></div>
+       <div class="related-list">${items}</div>`
+    ); return;
+  }
+
+  // ── Ecommerce display ────────────────────────────────────
+  if (actionName==='track_price' && d.stats) {
+    const s=d.stats;
+    showModal(`📈 Price Analysis — ${d.category||'Category'}`,`
+      <div style="font-size:12px;color:var(--mid);margin-bottom:14px">${d.message||''}</div>
+      <div class="stat-grid">
+        <div class="stat-box"><span class="stat-val">PKR ${(s.min_price||0).toLocaleString()}</span><div class="stat-key">Min Price</div></div>
+        <div class="stat-box"><span class="stat-val">PKR ${(s.max_price||0).toLocaleString()}</span><div class="stat-key">Max Price</div></div>
+        <div class="stat-box"><span class="stat-val">PKR ${(s.avg_price||0).toLocaleString()}</span><div class="stat-key">Average Price</div></div>
+        <div class="stat-box"><span class="stat-val">${s.completion_rate||0}%</span><div class="stat-key">Completion Rate</div></div>
+      </div>
+      <div class="modal-note">Top payment method: ${s.top_payment||'N/A'} · Sample: ${s.sample_count||0} orders</div>`
+    ); return;
+  }
+  if (actionName==='export_order' && d.order) {
+    const rows = Object.entries(d.order).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+    showModal('📋 Order Details',
+      `<div class="modal-success">✓ ${d.message||''}</div>
+       <table class="order-tbl">${rows}</table>`,
+      [{label:'Copy', fn:()=>{ navigator.clipboard.writeText(d.formatted||''); toast('Copied!','success'); }}]
+    ); return;
+  }
+  if (actionName==='save_wishlist') {
+    // Also save to localStorage wishlist for user panel
+    const wl = getWishlist();
+    const item = {
+      id: metadata.row_index||Date.now(),
+      category: metadata.category_name_1||'Item',
+      price: metadata.price||0,
+      status: metadata.status||'',
+      savedAt: new Date().toLocaleString()
+    };
+    if (!wl.find(w=>w.id===item.id)) { wl.unshift(item); if(wl.length>20)wl.pop(); saveWishlist(wl); }
+    if (d.added) toast(`✓ Saved! ${d.message}`,'success');
+    else toast(d.message||'Already in wishlist','info');
+    return;
+  }
+
+  // Generic fallback
+  toast(d.message || `${actionName} completed`,'success');
+}
+
+function setButtonLoading(actionName, loading) {
+  document.querySelectorAll(`[data-action="${actionName}"]`).forEach(btn => {
+    btn.disabled = loading;
+    if (loading) btn.classList.add('loading');
+    else btn.classList.remove('loading');
+  });
+}
+
+// ═══════════════════════════════════════════
+//  API HELPER
+// ═══════════════════════════════════════════
+async function post(url, data) {
+  try {
+    const r = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    const j = await r.json();
+    if (r.ok) return {ok:true, data:j};
+    toast(`Error: ${j.detail||'Request failed'}`,'error'); return {ok:false};
+  } catch { toast('Cannot reach backend','error'); return {ok:false}; }
+}
+
+// ═══════════════════════════════════════════
+//  MODAL
+// ═══════════════════════════════════════════
+function showModal(title, bodyHTML, extraBtns=[]) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML    = bodyHTML;
+  const foot = document.getElementById('modalFoot');
+  foot.innerHTML = '';
+  extraBtns.forEach(b => {
+    const btn = document.createElement('button');
+    btn.className = 'modal-btn primary'; btn.textContent = b.label;
+    btn.onclick = b.fn; foot.appendChild(btn);
+  });
+  const close = document.createElement('button');
+  close.className = 'modal-btn ghost'; close.textContent = 'Close';
+  close.onclick = closeModal; foot.appendChild(close);
+  document.getElementById('actionModal').classList.add('open');
+}
+function closeModal() { document.getElementById('actionModal').classList.remove('open'); }
+
+// ═══════════════════════════════════════════
+//  ADMIN PANEL
+// ═══════════════════════════════════════════
+function openAdmin() {
+  checkAllBackends();
+  renderQueryLog();
+  document.getElementById('adminOverlay').classList.add('open');
+}
+function closeAdmin() { document.getElementById('adminOverlay').classList.remove('open'); }
+
+function renderQueryLog() {
+  const el = document.getElementById('queryLog');
+  if (!queryLog.length) { el.innerHTML = '<div style="color:var(--muted);font-size:12px">No queries yet.</div>'; return; }
+  el.innerHTML = queryLog.slice(0,20).map(q => {
+    const ds = DS[q.ds];
+    return `<div class="log-item">
+      <div class="log-query">${q.query}</div>
+      <div class="log-meta">
+        <span>${ds?.name||q.ds}</span>
+        <span>${q.latencyMs}ms</span>
+        <span>${q.count} results</span>
+        <span>${q.time}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+//  USER PANEL
+// ═══════════════════════════════════════════
+function openUser() {
+  renderRecentSearches();
+  renderWishlistPanel();
+  // Sync toggle states
+  document.getElementById('showReasoningToggle').classList.toggle('on', settings.showReasoning);
+  document.getElementById('soundToggle').classList.toggle('on', settings.sound);
+  document.getElementById('userOverlay').classList.add('open');
+}
+function closeUser() { document.getElementById('userOverlay').classList.remove('open'); }
+
+function renderRecentSearches() {
+  const recent = getRecent();
+  const el = document.getElementById('recentSearches');
+  if (!recent.length) { el.innerHTML = '<div style="color:var(--muted);font-size:12px">No searches yet.</div>'; return; }
+  el.innerHTML = recent.map(r => {
+    const ds = DS[r.ds];
+    return `<div class="rs-item" onclick="quickQueryFrom('${esc(r.q)}','${r.ds}')">
+      <span style="font-size:13px">${ds?.icon||'🔍'}</span>
+      <span class="rs-text">${r.q}</span>
+      <span class="rs-ds">${ds?.name||r.ds} · ${r.t}</span>
+    </div>`;
+  }).join('');
+}
+
+function quickQueryFrom(q, dsId) {
+  closeUser();
+  if (dsId !== activeDsId) switchDS(dsId);
+  setTimeout(() => quickQuery(q), 100);
+}
+
+function renderWishlistPanel() {
+  const wl = getWishlist();
+  const el = document.getElementById('wishlistItems');
+  if (!wl.length) { el.innerHTML = '<div style="color:var(--muted);font-size:12px">No saved items.</div>'; return; }
+  el.innerHTML = wl.map((item,i) => `
+    <div class="wish-item">
+      <span style="font-size:16px">🛒</span>
+      <div class="wish-info">
+        <div class="wish-name">${item.category||'Item'}</div>
+        <div class="wish-meta">PKR ${Number(item.price).toLocaleString()} · ${item.status||''} · ${item.savedAt||''}</div>
+      </div>
+      <button class="wish-remove" onclick="removeWish(${i})" title="Remove">✕</button>
+    </div>`).join('');
+}
+
+function removeWish(i) {
+  const wl = getWishlist(); wl.splice(i,1); saveWishlist(wl); renderWishlistPanel();
+}
+
+// ═══════════════════════════════════════════
+//  EVENT DELEGATION — THE FIX
+//  All clickable data-* elements handled here.
+//  No onclick with string interpolation anywhere.
+// ═══════════════════════════════════════════
+document.addEventListener('click', function(e) {
+  // Quick query buttons (sidebar) — data-query
+  const qsBtn = e.target.closest('.qs-btn, .recent-btn, .wcard, .rs-item');
+  if (qsBtn) {
+    const q = qsBtn.dataset.query;
+    if (q) { quickQuery(q); return; }
+  }
+
+  // Dataset tabs — data-ds
+  const dsTab = e.target.closest('.ds-tab');
+  if (dsTab?.dataset.ds) { switchDS(dsTab.dataset.ds); return; }
+
+  // Content tabs — data-tab
+  const ctab = e.target.closest('.content-tab');
+  if (ctab?.dataset.tab) { switchTab(ctab.dataset.tab); return; }
+
+  // Card action buttons — data-action (chat cards)
+  const cardBtn = e.target.closest('.rcard-btn');
+  if (cardBtn) {
+    const action = cardBtn.dataset.action;
+    const card   = cardBtn.closest('.rcard');
+    if (card && action) {
+      try { runAction(action, JSON.parse(card.dataset.meta||'{}')); }
+      catch { toast('Could not read card data','error'); }
+      return;
+    }
+  }
+
+  // Table action buttons — data-action + data-meta (search table)
+  const tblBtn = e.target.closest('.tbl-btn');
+  if (tblBtn) {
+    const action = tblBtn.dataset.action;
+    const meta   = tblBtn.dataset.meta;
+    if (action && meta) {
+      try { runAction(action, JSON.parse(meta)); }
+      catch { toast('Could not read row data','error'); }
+      return;
+    }
+  }
+});
+
+// ═══════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════
+const urlDS = new URLSearchParams(location.search).get('ds');
+if (urlDS && DS[urlDS]) activeDsId = urlDS;
+
+const initDs = DS[activeDsId];
+// Set initial accent
+document.documentElement.style.setProperty('--accent',    initDs.accentHex);
+document.documentElement.style.setProperty('--accent-lt', initDs.ltHex);
+document.documentElement.style.setProperty('--accent-dk', initDs.dkHex);
+document.documentElement.style.setProperty('--accent-txt',initDs.dkHex);
+
+// Activate initial tab
+document.getElementById(`tab-${activeDsId}`).classList.add('active');
+
+// Render sidebar, docs, welcome
+renderSidebar();
+renderDocs();
+renderRecentSidebar();
+document.getElementById('chatBody').innerHTML = buildWelcome(activeDsId);
+document.getElementById('queryInput').placeholder = initDs.placeholder;
+document.getElementById('spHeading').textContent   = initDs.spHeading;
+document.getElementById('spSub').textContent       = initDs.spSub;
+
+
+// Connection check
+checkConn();
+checkAllBackends();
+setInterval(checkConn, 30000);
+setInterval(checkAllBackends, 60000);
+document.getElementById('queryInput').focus();
+</script>
+</body>
+</html>

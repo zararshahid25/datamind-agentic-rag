@@ -1,0 +1,178 @@
+# config/arxiv.yaml
+# arXiv Research Papers — 100,000 papers
+# Backend runs on: http://localhost:8002
+groq_api_key: "YOUR_GROQ_API_KEY_HERE"
+
+dataset_name:    "arXiv Research Papers"
+collection_name: "arxiv_papers_100k"
+port:            8002
+dataset_file:    "datasets/arxiv_100k_enriched.csv"
+
+currency:
+  symbol: ""
+  code:   "N/A"
+
+filterable_fields:
+  - name:  categories
+    type:  str
+    label: "Category"
+  - name:  Year
+    type:  int
+    label: "Year"
+  - name:  submitter
+    type:  str
+    label: "Submitter"
+  - name:  title
+    type:  str
+    label: "Title"
+  - name:  authors
+    type:  str
+    label: "Authors"
+  - name:  abstract
+    type:  str
+    label: "Abstract"
+
+known_values:
+  cities: []
+  categories:
+    - "cs.LG"
+    - "hep-ph"
+    - "hep-th"
+    - "cs.CV"
+    - "quant-ph"
+    - "cs.AI"
+    - "gr-qc"
+    - "cond-mat.mtrl-sci"
+    - "astro-ph"
+    - "cs.CL"
+    - "cond-mat.mes-hall"
+    - "math-ph"
+    - "math.MP"
+    - "cond-mat.str-el"
+    - "cond-mat.stat-mech"
+    - "math.CO"
+    - "astro-ph.GA"
+    - "stat.ML"
+    - "astro-ph.CO"
+    - "math.AP"
+
+filter_keywords:
+  price_ceiling: []
+  price_floor:   []
+  year_after:
+    - "after"
+    - "since"
+    - "from"
+    - "published after"
+  year_before:
+    - "before"
+    - "until"
+    - "up to"
+    - "published before"
+
+budget_map: {}
+
+price_insight_triggers:
+  - "how many papers"
+  - "paper count"
+  - "publication trend"
+  - "most papers"
+  - "papers per year"
+  - "author analysis"
+  - "category breakdown"
+  - "distribution"
+  - "statistics"
+  - "how many"
+
+agent:
+  domain_prompt: |
+    You are a research paper discovery assistant for arXiv academic papers.
+    The dataset contains 100,000 papers with fields:
+    title, abstract, authors, categories (arXiv category codes like cs.LG, cs.AI, hep-ph),
+    Year (publication year 2007-2025), submitter, doi, update_date.
+    When classifying intent:
+      search   = user wants to find papers on a topic or by category
+      insights = user wants statistics, counts, or trends about papers
+      chat     = greeting or off-topic
+    There is no price field — do not apply price filters.
+    Key categories:
+      cs.LG = Machine Learning, cs.CV = Computer Vision, cs.AI = Artificial Intelligence,
+      cs.CL = Computational Linguistics/NLP, hep-ph = High Energy Physics,
+      quant-ph = Quantum Physics, stat.ML = Statistics/ML.
+    When user asks about "machine learning" map to cs.LG,
+    "computer vision" to cs.CV, "NLP" or "language" to cs.CL, "AI" to cs.AI.
+
+  answer_style: |
+    You are a knowledgeable academic research assistant helping researchers discover papers.
+    Describe papers naturally — mention the title, main topic, and year.
+    Reference authors and categories when relevant.
+    Keep responses under 80 words. Sound like a fellow researcher, not a database.
+    Vary your phrasing and never start the same way twice.
+
+  capabilities: |
+    I can search 100,000 arXiv research papers from 2007 to 2025.
+    I cover categories including Machine Learning (cs.LG), Computer Vision (cs.CV),
+    AI (cs.AI), NLP (cs.CL), Physics, Mathematics, and many more.
+    I can find papers by topic, category, year, or author.
+    CRITICAL CATEGORY MAPPING — always apply these when refining queries:
+    "natural language processing" OR "NLP" OR "language model" OR "text" OR "transformer" → ALWAYS include "cs.CL" in refined query
+    "machine learning" OR "deep learning" OR "neural network" → ALWAYS include "cs.LG" in refined query
+    "computer vision" OR "image recognition" OR "object detection" → ALWAYS include "cs.CV" in refined query
+    "artificial intelligence" OR "AI" OR "reasoning" → ALWAYS include "cs.AI" in refined query
+    "quantum" OR "quantum physics" → ALWAYS include "quant-ph" in refined query
+    "retrieval" OR "RAG" OR "information retrieval" → ALWAYS include "cs.IR" OR "cs.CL" in refined query
+    Never omit the category code from the refined_query field.
+
+n8n_webhook_url: "http://localhost:5678/webhook/arxiv-action"
+
+actions:
+  - name:        export_citation
+    label:       "Cite"
+    icon:        "📝"
+    description: "Export citation in BibTeX format"
+  - name:        find_related
+    label:       "Related"
+    icon:        "🔗"
+    description: "Find related papers on this topic"
+  - name:        summarize_paper
+    label:       "Summary"
+    icon:        "📄"
+    description: "Get a detailed paper summary"
+
+quick_queries:
+  - label: "Machine Learning papers"
+    query: "machine learning papers cs.LG"
+    tag:   "ML"
+    icon:  "🤖"
+  - label: "NLP / Language models"
+    query: "natural language processing papers cs.CL"
+    tag:   "NLP"
+    icon:  "💬"
+  - label: "Computer Vision 2024"
+    query: "computer vision papers from 2024"
+    tag:   "CV"
+    icon:  "👁️"
+  - label: "Quantum Physics papers"
+    query: "quantum physics quant-ph papers"
+    tag:   "Physics"
+    icon:  "⚛️"
+  - label: "AI papers since 2022"
+    query: "artificial intelligence papers after 2022"
+    tag:   "AI"
+    icon:  "🧠"
+  - label: "Recent RAG papers"
+    query: "retrieval augmented generation papers"
+    tag:   "Search"
+    icon:  "🔍"
+
+display_fields:
+  primary_value: title
+  detail_fields:
+    - name:  categories
+      label: "category"
+    - name:  Year
+      label: "year"
+    - name:  authors
+      label: "authors"
+  location_field:     categories
+  location_secondary: Year

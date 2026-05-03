@@ -1,0 +1,17 @@
+﻿vector_db/
+backend/vector_db/
+datasets/
+backend/datasets/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.bin
+*.pickle
+*.json
+.env
+*.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

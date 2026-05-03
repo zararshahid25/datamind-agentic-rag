@@ -1,0 +1,188 @@
+# config/ecommerce.yaml
+# Pakistan E-Commerce Orders — 100,000 records
+# Backend runs on: http://localhost:8001
+groq_api_key: "YOUR_GROQ_API_KEY_HERE"
+
+dataset_name:    "Pakistan E-Commerce"
+collection_name: "pakistan_ecommerce_100k"
+port:            8001
+dataset_file:    "datasets/Pakistan_Ecommerce_100k.csv"
+
+currency:
+  symbol: "PKR"
+  code:   "PKR"
+
+filterable_fields:
+  - name:  category_name_1
+    type:  str
+    label: "Category"
+  - name:  status
+    type:  str
+    label: "Order Status"
+  - name:  payment_method
+    type:  str
+    label: "Payment Method"
+  - name:  price
+    type:  float
+    label: "Price (PKR)"
+  - name:  Year
+    type:  int
+    label: "Year"
+
+known_values:
+  cities: []
+  categories:
+    - "Men's Fashion"
+    - "Mobiles & Tablets"
+    - "Soghaat"
+    - "Beauty & Grooming"
+    - "Appliances"
+    - "Women's Fashion"
+    - "Home & Living"
+    - "Superstore"
+    - "Computing"
+    - "Entertainment"
+    - "Health & Sports"
+    - "Kids & Baby"
+    - "Others"
+    - "School & Education"
+    - "Books"
+  statuses:
+    - complete
+    - canceled
+    - order_refunded
+    - refund
+    - received
+  payment_methods:
+    - cod
+    - Payaxis
+    - jazzwallet
+    - jazzvoucher
+    - customercredit
+    - ublcreditcard
+
+filter_keywords:
+  price_ceiling:
+    - "under"
+    - "below"
+    - "less than"
+    - "cheaper than"
+    - "maximum"
+    - "max"
+    - "kam se kam"
+    - "se kam"
+  price_floor:
+    - "over"
+    - "above"
+    - "more than"
+    - "at least"
+    - "minimum"
+    - "min"
+
+budget_map:
+  cheap:       5000
+  affordable:  10000
+  budget:      5000
+  inexpensive: 3000
+  expensive:   50000
+
+price_insight_triggers:
+  - "average price"
+  - "price analysis"
+  - "average order"
+  - "typical price"
+  - "how much"
+  - "price range"
+  - "average spend"
+  - "average value"
+  - "order value"
+  - "most expensive"
+  - "cheapest"
+  - "price breakdown"
+  - "cost analysis"
+
+agent:
+  domain_prompt: |
+    You are an e-commerce order analysis assistant for Pakistan's largest online store.
+    The dataset contains 100,000 order records with fields:
+    category_name_1 (product category), price (PKR), status (complete/canceled/refunded),
+    payment_method (cod/Payaxis/jazzwallet etc.), qty_ordered, grand_total, Year, Month.
+    Each row is one customer order, not a product listing.
+    When classifying intent:
+      search   = user wants to find orders or explore a category
+      insights = user wants price/order analysis or averages
+      chat     = greeting or off-topic
+    Replace vague budget words: cheap to under 5000, affordable to under 10000.
+    Currency is PKR (Pakistani Rupees).
+    Categories include: Men's Fashion, Mobiles & Tablets, Beauty & Grooming, Appliances,
+    Women's Fashion, Home & Living, Computing, Health & Sports, Kids & Baby.
+
+  answer_style: |
+    You are a friendly e-commerce data analyst for a Pakistani online marketplace.
+    Respond naturally like a knowledgeable analyst explaining shopping trends.
+    Reference specific order values, categories, and payment methods naturally.
+    Keep responses under 80 words. Use PKR for currency.
+    Vary your phrasing and avoid robotic sentence structures.
+    Always write at least 2-3 sentences mentioning category, price range, and payment method. Never give one-line answers.
+
+  capabilities: |
+    I can analyze 100,000 orders from Pakistan's largest e-commerce platform.
+    I can find orders by category, price range, payment method, and status.
+    Top categories include Men's Fashion, Mobiles and Tablets, Beauty, Appliances,
+    and more — all priced in PKR.
+
+n8n_webhook_url: "http://localhost:5678/webhook/ecommerce-action"
+
+actions:
+  - name:        track_price
+    label:       "Track"
+    icon:        "📈"
+    description: "Track price trends for this category"
+  - name:        save_wishlist
+    label:       "Save"
+    icon:        "💾"
+    description: "Save to wishlist"
+  - name:        compare_products
+    label:       "Compare"
+    icon:        "⚖️"
+    description: "Compare with similar items"
+
+quick_queries:
+  - label: "Men's Fashion orders"
+    query: "show me Men's Fashion orders"
+    tag:   "Category"
+    icon:  "👔"
+  - label: "Mobile orders under PKR 50k"
+    query: "Mobiles and Tablets under 50000"
+    tag:   "Search"
+    icon:  "📱"
+  - label: "Average order value analysis"
+    query: "average price analysis across all categories"
+    tag:   "Insights"
+    icon:  "📊"
+  - label: "COD orders"
+    query: "cash on delivery orders"
+    tag:   "Payment"
+    icon:  "💵"
+  - label: "Beauty & Grooming"
+    query: "Beauty and Grooming products"
+    tag:   "Category"
+    icon:  "💄"
+  - label: "Completed orders"
+    query: "completed orders under 10000 PKR"
+    tag:   "Search"
+    icon:  "✅"
+
+display_fields:
+  primary_value: price
+  detail_fields:
+    - name:  category_name_1
+      label: "category"
+    - name:  status
+      label: "status"
+    - name:  payment_method
+      label: "payment"
+    - name:  qty_ordered
+      label: "qty"
+  location_field:     category_name_1
+  location_secondary: status

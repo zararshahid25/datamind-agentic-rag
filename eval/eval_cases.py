@@ -1,0 +1,111 @@
+# eval/eval_cases.py
+# Test cases for all 3 datasets
+# Each case has: query, port, expected keywords in answer, expected metadata filters
+
+EVAL_CASES = [
+
+    # ── REAL ESTATE (port 8000) ─────────────────────────────
+    {
+        "id": "re_01",
+        "dataset": "Real Estate",
+        "port": 8000,
+        "query": "3 bedroom house in Chicago under 500000",
+        "expected_in_answer": ["chicago", "3"],
+        "expected_meta_field": "city",
+        "expected_meta_value": "Chicago",
+        "price_ceiling": 500000,
+        "price_field": "price",
+    },
+    {
+        "id": "re_02",
+        "dataset": "Real Estate",
+        "port": 8000,
+        "query": "cheap house in Dallas",
+        "expected_in_answer": ["dallas"],
+        "expected_meta_field": "city",
+        "expected_meta_value": "Dallas",
+        "price_ceiling": None,
+        "price_field": "price",
+    },
+    {
+        "id": "re_03",
+        "dataset": "Real Estate",
+        "port": 8000,
+        "query": "2 bedroom home in Atlanta under 300000",
+        "expected_in_answer": ["atlanta"],
+        "expected_meta_field": "city",
+        "expected_meta_value": "Atlanta",
+        "price_ceiling": 300000,
+        "price_field": "price",
+    },
+
+    # ── ECOMMERCE (port 8001) ────────────────────────────────
+    {
+        "id": "ec_01",
+        "dataset": "E-Commerce",
+        "port": 8001,
+        "query": "mobile phones under 50000",
+        "expected_in_answer": ["mobile", "tablet", "pkr", "phone"],
+        "expected_meta_field": "category_name_1",
+        "expected_meta_value": "Mobiles & Tablets",
+        "price_ceiling": 50000,
+        "price_field": "price",
+    },
+    {
+        "id": "ec_02",
+        "dataset": "E-Commerce",
+        "port": 8001,
+        "query": "cash on delivery completed orders",
+        "expected_in_answer": ["cod", "cash", "delivery", "complete"],
+        "expected_meta_field": "payment_method",
+       "expected_meta_value": "cod",
+        "price_ceiling": None,
+        "price_field": "price",
+    },
+    {
+        "id": "ec_03",
+        "dataset": "E-Commerce",
+        "port": 8001,
+        "query": "beauty and grooming products",
+        "expected_in_answer": ["beauty", "grooming"],
+        "expected_meta_field": "category_name_1",
+        "expected_meta_value": "Beauty & Grooming",
+        "price_ceiling": None,
+        "price_field": "price",
+    },
+
+    # ── ARXIV (port 8002) ────────────────────────────────────
+    {
+        "id": "ax_01",
+        "dataset": "arXiv",
+        "port": 8002,
+        "query": "machine learning deep learning cs.LG",
+        "expected_in_answer": ["llm", "model", "cs.lg"],
+        "expected_meta_field": "categories",
+        "expected_meta_value": "cs.LG",
+        "price_ceiling": None,
+        "price_field": None,
+    },
+    {
+        "id": "ax_02",
+        "dataset": "arXiv",
+        "port": 8002,
+        "query": "natural language processing transformers cs.CL",
+        "expected_in_answer": ["language", "model", "text"],
+        "expected_meta_field": "categories",
+        "expected_meta_value": "cs.CL",
+        "price_ceiling": None,
+        "price_field": None,
+    },
+    {
+        "id": "ax_03",
+        "dataset": "arXiv",
+        "port": 8002,
+        "query": "retrieval augmented generation RAG",
+        "expected_in_answer": ["retrieval", "rag", "generation"],
+        "expected_meta_field": "categories",
+        "expected_meta_value": "cs.CL",
+        "price_ceiling": None,
+        "price_field": None,
+    },
+]

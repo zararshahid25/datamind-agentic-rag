@@ -1,0 +1,178 @@
+# config/realestate.yaml
+# Real Estate USA — 99,999 property listings
+# Backend runs on: http://localhost:8000
+
+groq_api_key: "YOUR_GROQ_API_KEY_HERE"
+
+
+dataset_name:    "Real Estate USA"
+collection_name: "company1_realestate"
+port:            8000
+dataset_file:    "datasets/real_estate_100k.xlsx"
+
+currency:
+  symbol: "$"
+  code:   "USD"
+
+filterable_fields:
+  - name:  city
+    type:  str
+    label: "City"
+  - name:  state
+    type:  str
+    label: "State"
+  - name:  price
+    type:  float
+    label: "Price"
+  - name:  bed
+    type:  int
+    label: "Bedrooms"
+  - name:  bath
+    type:  float
+    label: "Bathrooms"
+
+known_values:
+  cities:
+    - Chicago
+    - Atlanta
+    - Dallas
+    - Houston
+    - Austin
+    - New York
+    - Brooklyn
+    - Bronx
+    - Charlotte
+    - Columbus
+    - Cleveland
+    - Milwaukee
+    - Minneapolis
+    - Saint Paul
+    - Saint Louis
+    - Oklahoma City
+    - Omaha
+    - Shreveport
+    - Baton Rouge
+    - Cape Coral
+    - Naples
+    - Springfield
+    - Trenton
+    - Wilmington
+    - Durham
+    - Arlington
+    - Miami
+    - Tampa
+    - Orlando
+
+filter_keywords:
+  price_ceiling:
+    - "under"
+    - "below"
+    - "less than"
+    - "cheaper than"
+    - "maximum"
+    - "max"
+  price_floor:
+    - "over"
+    - "above"
+    - "more than"
+    - "at least"
+    - "minimum"
+    - "min"
+
+budget_map:
+  cheap:       200000
+  affordable:  250000
+  budget:      200000
+  inexpensive: 150000
+
+price_insight_triggers:
+  - "average price"
+  - "price analysis"
+  - "market analysis"
+  - "is it expensive"
+  - "price trends"
+  - "price breakdown"
+  - "cost analysis"
+  - "average home"
+  - "market price"
+  - "price insight"
+  - "how much does it cost"
+  - "average cost"
+
+agent:
+  domain_prompt: |
+    You are a real estate assistant decision engine with conversation memory.
+    You help users find properties to buy or rent.
+    The dataset contains US real estate listings with fields:
+    city, state, price (USD), bed (bedrooms), bath (bathrooms), house_size (sqft).
+    When classifying intent: search = user wants listings,
+    insights = user wants price analysis or market data,
+    chat = greeting or off-topic.
+    Replace vague budget words: cheap to under 200000, affordable to under 250000.
+
+  answer_style: |
+    You are a sharp, friendly real estate advisor with memory of the full conversation.
+    Write responses like a knowledgeable friend giving advice.
+    Mention 2-3 specific listings naturally (price + bedrooms + location).
+    Add light persuasion. Keep it under 80 words. Never say "I found X properties".
+    Vary your sentence structure across turns.
+    Always write at least 2-3 sentences mentioning specific listings. Never give one-line answers.
+
+  capabilities: |
+    I can search properties by city, price, and bedrooms, plus analyze prices
+    and compare markets. I have about 99,999 US property listings across cities
+    like Chicago, Dallas, Atlanta, Houston, and more.
+
+n8n_webhook_url: "http://localhost:5678/webhook/real-estate-action"
+
+actions:
+  - name:        analyze_deal
+    label:       "Analyze"
+    icon:        "📊"
+    description: "Mortgage estimate + deal analysis"
+  - name:        book_tour
+    label:       "Tour"
+    icon:        "📅"
+    description: "Schedule a property viewing"
+  - name:        make_offer
+    label:       "Offer"
+    icon:        "✍️"
+    description: "Submit an offer to the seller"
+
+quick_queries:
+  - label: "3 bed · Chicago · under $500k"
+    query: "3 bedroom house in Chicago under 500000"
+    tag:   "Search"
+    icon:  "🏠"
+  - label: "Cheap house · Dallas"
+    query: "cheap house in Dallas"
+    tag:   "Budget"
+    icon:  "💰"
+  - label: "2 bed · Atlanta · affordable"
+    query: "affordable 2 bed home in Atlanta"
+    tag:   "Search"
+    icon:  "🏡"
+  - label: "Price analysis · Chicago"
+    query: "average price for homes in Chicago"
+    tag:   "Insights"
+    icon:  "📊"
+  - label: "Market analysis · Dallas"
+    query: "is it expensive to buy in Dallas?"
+    tag:   "Market"
+    icon:  "📈"
+  - label: "Houston · under $300k"
+    query: "show me homes in Houston under 300000"
+    tag:   "Search"
+    icon:  "🔍"
+
+display_fields:
+  primary_value: price
+  detail_fields:
+    - name: bed
+      label: "bed"
+    - name: bath
+      label: "bath"
+    - name: house_size
+      label: "sqft"
+  location_field:     city
+  location_secondary: state
