@@ -1,7 +1,9 @@
 ﻿vector_db/
 backend/vector_db/
 datasets/
-backend/datasets/
+backend/datasets/*.csv
+backend/datasets/*.xlsx
+backend/datasets/*.xls
 __pycache__/
 *.pyc
 *.pyo
