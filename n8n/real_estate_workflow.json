@@ -1,0 +1,499 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "real-estate-action",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "625dbe31-4703-40a4-a559-3eed546b7370",
+      "name": "Webhook",
+      "webhookId": "1a094f72-884c-4bfc-b00c-e7e77f1613a8"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "analyze_deal",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a557d52f-cd1c-45eb-bc52-3fff0d3ddb44"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Analyze"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "25d34e61-45bc-4c15-b024-70a70144b3de",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "make_offer",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Offer"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "6440b6f7-397d-41e3-8628-ee0ffcb8d24d",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "book_tour",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tour"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "2a224d08-4008-44ad-b6db-8e7f08614198",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "folderId": "1n-9PoevOM6xETA1ig5lZUKvbKH2eIktw",
+        "title": "=Deal Analysis - {{ $json.body.property.city }}"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        352,
+        -160
+      ],
+      "id": "d07d8e92-40f8-4964-9e05-ebb5bfe7438c",
+      "name": "Create a document",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "0j4acZXXpG7jw1bj",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "=ESTATE AI - DEAL ANALYSIS REPORT\n--------------------------------\nProperty Address: {{ $('Webhook').item.json.body.property.address }}, {{ $('Webhook').item.json.body.property.city }}, {{ $('Webhook').item.json.body.property.state }}\nAsking Price: ${{ $('Webhook').item.json.body.property.price }}\nLayout: {{ $('Webhook').item.json.body.property.bed }} beds, {{ $('Webhook').item.json.body.property.bath }} baths\n\nFINANCIAL BREAKDOWN\n--------------------------------\nDown Payment: ${{ $('Webhook').item.json.body.mortgage_estimate.down_payment }}\nLoan Amount: ${{ $('Webhook').item.json.body.mortgage_estimate.loan_amount }}\nInterest Rate: {{ $('Webhook').item.json.body.mortgage_estimate.interest_rate_pct }}%\nEstimated Monthly Payment: ${{ $('Webhook').item.json.body.mortgage_estimate.monthly_payment }}\nTotal Paid over 30 years: ${{ $('Webhook').item.json.body.mortgage_estimate.total_paid }}\n\nGenerated automatically by your EstateAI Assistant."
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        560,
+        -160
+      ],
+      "id": "2f61b9e2-e2ae-41e9-a3bf-ce9d13796e30",
+      "name": "Update a document",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "0j4acZXXpG7jw1bj",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $('Create a document').item.json.id }}",
+          "mode": "id"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "application/pdf"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        768,
+        -160
+      ],
+      "id": "3fdc25c9-0c19-4d83-891b-f7fa8765c4e3",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "Q9al5E7Fpmu9gvpH",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body.user_email }}",
+        "subject": "Your EstateAI Deal Analysis",
+        "message": "Hello! Attached is your fully automated real estate deal analysis.",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        976,
+        -160
+      ],
+      "id": "74bd4c3a-f0e4-4fdb-b4bc-223e75ca84e4",
+      "name": "Send a message",
+      "webhookId": "92b8d14a-8f1b-43f1-b288-8fae6c71a969",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8a90MXFjBFUoHtXB",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1tuSIL2TiVFtLRhtkNsZaDKAPYAINPDT1PUrb1xN_FO0",
+          "mode": "list",
+          "cachedResultName": "EstateAI - Offers CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tuSIL2TiVFtLRhtkNsZaDKAPYAINPDT1PUrb1xN_FO0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tuSIL2TiVFtLRhtkNsZaDKAPYAINPDT1PUrb1xN_FO0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $now }}",
+            "User Email": "={{ $('Webhook').item.json.body.user_email }}",
+            "Property Address": "={{ $('Webhook').item.json.body.property.address }}",
+            "City": "={{ $('Webhook').item.json.body.property.city }}",
+            "Offer Amount": "={{ $('Webhook').item.json.body.offer_amount }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User Email",
+              "displayName": "User Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property Address",
+              "displayName": "Property Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "City",
+              "displayName": "City",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Offer Amount",
+              "displayName": "Offer Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        0
+      ],
+      "id": "b4e2143b-c481-4a84-a0e5-45d4b108e68c",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "bE5NXQv2xxs0E69e",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "zarrarshahid0@gmail.com",
+        "subject": "🚨 NEW OFFER: Property #123",
+        "message": "=Hello Agent,  A new offer has just been submitted!  Property: {{ $('Webhook').item.json.body.property.address }}, {{ $('Webhook').item.json.body.property.city }} Offer Amount: ${{ $('Webhook').item.json.body.offer_amount }} Client Email: {{ $('Webhook').item.json.body.user_email }}  Please reach out to them immediately. - EstateAI Bot",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        624,
+        0
+      ],
+      "id": "d618d65b-3cf1-4330-bbc4-91dd748b9fa1",
+      "name": "Send a message1",
+      "webhookId": "8c00db11-c104-4b62-bd76-b1e283a890bf",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8a90MXFjBFUoHtXB",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "zarrarshahid0@gmail.com",
+          "mode": "list",
+          "cachedResultName": "zarrarshahid0@gmail.com"
+        },
+        "start": "={{ $('Webhook').item.json.body.date_time }}",
+        "end": "={{ DateTime.fromISO($('Webhook').item.json.body.date_time).plus({hours: 1}) }}",
+        "additionalFields": {
+          "attendees": [
+            "={{ $('Webhook').item.json.body.user_email }}"
+          ],
+          "description": "=Note from client: {{ $('Webhook').item.json.body.note }}",
+          "summary": "=Property Tour: {{ $('Webhook').item.json.body.name }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        400,
+        160
+      ],
+      "id": "6ee3a18a-92ec-4314-a45e-e79de18b3d8d",
+      "name": "Create an event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "byohMykmpbe5Cmsx",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').first().json.body.contact.email }}",
+        "subject": "=Tour Confirmation: {{ $('Webhook').first().json.body.property.address }}",
+        "message": "=Hi {{ $('Webhook').first().json.body.contact.name }},\nYour tour booking for {{ $('Webhook').first().json.body.property.address }} has been successfully scheduled for {{ $('Webhook').first().json.body.booking.preferred_date }}.",
+        "options": {
+          "bccList": "zarrarshahid0@gmail.com"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        608,
+        160
+      ],
+      "id": "b50bdc37-dd35-4e90-9937-26b862280259",
+      "name": "Send a message2",
+      "webhookId": "54d7528c-a3b4-44c2-a388-d661329428c5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8a90MXFjBFUoHtXB",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Create a document",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create an event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a document": {
+      "main": [
+        [
+          {
+            "node": "Update a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a document": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9f4f9d4d-f564-43e1-bb76-2fe75feec343",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2c00aa526c8bc76d37ebced6012317e60d50cf66387b968b36c0d81ba306c368"
+  },
+  "id": "D7DULAaUJQTxNcK0",
+  "tags": []
+}

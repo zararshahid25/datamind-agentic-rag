@@ -17,3 +17,5 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+!n8n/*.json
